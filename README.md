@@ -1,4 +1,4 @@
-# 🥚 Muttai — Egg Distribution Management System
+# 🥚 Henaura — Egg Distribution Management System
 
 A full-stack production-ready web application for managing egg distribution operations in Coimbatore, Tamil Nadu.
 
