@@ -1,0 +1,210 @@
+// Muttai Distribution Management System — Prisma Schema
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  WORKER
+}
+
+enum TransactionType {
+  SALE
+  PAYMENT
+}
+
+enum PaymentMode {
+  CASH
+  CHEQUE
+  BANK_TRANSFER
+  UPI
+  OTHER
+}
+
+enum NotificationType {
+  BALANCE_EXCEEDED
+  OVERDUE
+  WEEKLY_REMINDER
+  PAYMENT_RECEIVED
+}
+
+enum NotificationChannel {
+  WHATSAPP
+  SMS
+}
+
+enum NotificationStatus {
+  QUEUED
+  SENT
+  FAILED
+  SKIPPED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  phone        String   @unique
+  passwordHash String
+  role         Role     @default(WORKER)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  voidedTransactions Transaction[] @relation("VoidedBy")
+  auditLogs          AuditLog[]
+  createdTransactions Transaction[] @relation("CreatedBy")
+
+  @@index([email])
+  @@index([role])
+  @@map("users")
+}
+
+model Customer {
+  id              String   @id @default(uuid())
+  name            String
+  phone           String   @unique
+  location        String?
+  address         String?
+  maxBalanceLimit  Decimal  @default(0) @db.Decimal(12, 2)
+  isActive        Boolean  @default(true)
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  transactions    Transaction[]
+  balance         CustomerBalance?
+  notifications   Notification[]
+
+  @@index([phone])
+  @@index([name])
+  @@index([isActive])
+  @@map("customers")
+}
+
+model CustomerBalance {
+  id              String   @id @default(uuid())
+  customerId      String   @unique
+  balance         Decimal  @default(0) @db.Decimal(12, 2)
+  lastSaleDate    DateTime? @db.Date
+  lastPaymentDate DateTime? @db.Date
+  oldestUnpaidDate DateTime? @db.Date
+  updatedAt       DateTime @updatedAt
+
+  customer        Customer @relation(fields: [customerId], references: [id])
+
+  @@map("customer_balances")
+}
+
+model Transaction {
+  id              String          @id @default(uuid())
+  customerId      String
+  type            TransactionType
+  date            DateTime        @db.Date
+
+  // Sale fields
+  trays           Int?
+  neccRate        Decimal?        @db.Decimal(12, 2)
+  rateAdjustment  Decimal?        @default(0) @db.Decimal(12, 2)
+  effectiveRate   Decimal?        @db.Decimal(12, 2)
+  saleTotal       Decimal?        @db.Decimal(12, 2)
+
+  // Payment fields
+  amount          Decimal?        @db.Decimal(12, 2)
+  paymentMode     PaymentMode?
+  referenceNo     String?
+
+  // Void pattern
+  isVoid          Boolean         @default(false)
+  voidReason      String?
+  voidedById      String?
+  voidedAt        DateTime?
+
+  // Idempotency
+  idempotencyKey  String?         @unique
+
+  // Metadata
+  notes           String?
+  createdById     String
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  customer        Customer        @relation(fields: [customerId], references: [id])
+  voidedBy        User?           @relation("VoidedBy", fields: [voidedById], references: [id])
+  createdBy       User            @relation("CreatedBy", fields: [createdById], references: [id])
+
+  @@index([customerId])
+  @@index([type])
+  @@index([date])
+  @@index([customerId, date])
+  @@index([isVoid])
+  @@index([idempotencyKey])
+  @@map("transactions")
+}
+
+model NeccRate {
+  id        String   @id @default(uuid())
+  date      DateTime @unique @db.Date
+  rate      Decimal  @db.Decimal(12, 2)
+  source    String?  @default("manual")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([date])
+  @@map("necc_rates")
+}
+
+model Notification {
+  id          String              @id @default(uuid())
+  customerId  String
+  type        NotificationType
+  channel     NotificationChannel
+  status      NotificationStatus  @default(QUEUED)
+  message     String
+  recipient   String
+  retryCount  Int                 @default(0)
+  sentAt      DateTime?
+  failReason  String?
+  createdAt   DateTime            @default(now())
+
+  customer    Customer            @relation(fields: [customerId], references: [id])
+
+  @@index([customerId])
+  @@index([type, createdAt])
+  @@index([status])
+  @@map("notifications")
+}
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  userId      String
+  action      String
+  entity      String
+  entityId    String?
+  oldValue    Json?
+  newValue    Json?
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([entity, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model SystemConfig {
+  id    String @id @default(uuid())
+  key   String @unique
+  value String
+  updatedAt DateTime @updatedAt
+
+  @@map("system_config")
+}
