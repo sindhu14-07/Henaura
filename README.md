@@ -130,6 +130,31 @@ This starts:
 | 🟢 Green | Advance balance / On-time |
 | 🔵 Blue | Neutral / Informational |
 
+## 📖 Documentation & Knowledge Wiki
+
+Comprehensive documentation, architecture deep dives, feature specifications, and operational runbooks are available in the **[docs/](docs/README.md)** directory:
+
+- **[Wiki Index & Overview](docs/README.md)**
+- **[Feature Specifications](docs/features/)**:
+  - [01. Sales Entry & Tray Pricing](docs/features/01-sales-management.md)
+  - [02. Payment Recording & Advances](docs/features/02-payment-collection.md)
+  - [03. Customer Directory, Ledgers & PDF Statements](docs/features/03-customer-management.md)
+  - [04. NECC Daily Market Rates](docs/features/04-necc-rates.md)
+  - [05. Atomic Balance & FIFO Overdue Engine](docs/features/05-balance-and-fifo-overdue.md)
+  - [06. WhatsApp & SMS Notifications Pipeline](docs/features/06-notifications-and-alerts.md)
+  - [07. Automated Background Cron Jobs](docs/features/07-automated-cron-jobs.md)
+  - [08. Reports, Business Analytics & Excel Exports](docs/features/08-reports-and-analytics.md)
+  - [09. Security, RBAC, Idempotency & Audit Trails](docs/features/09-security-rbac-and-audit.md)
+  - [10. System Configuration & Staff Administration](docs/features/10-system-configuration-and-settings.md)
+- **[Architecture & Technical Guides](docs/architecture/)**:
+  - [System Overview & Component Topology](docs/architecture/system-overview.md)
+  - [Database Schema & Data Dictionary](docs/architecture/database-schema.md)
+  - [Complete REST API Reference](docs/architecture/api-reference.md)
+- **[Developer & Operations Wiki](docs/wiki/)**:
+  - [Developer Onboarding & Local Setup](docs/wiki/developer-onboarding.md)
+  - [Deployment, DevOps & NGINX Guide](docs/wiki/deployment-and-devops.md)
+  - [Troubleshooting Runbook & FAQ](docs/wiki/troubleshooting-and-faq.md)
+
 ## License
 
 Private — Internal business use only.
