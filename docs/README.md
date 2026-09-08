@@ -11,6 +11,7 @@ This wiki is designed for software engineers, product managers, system administr
 ```
 docs/
 ├── README.md                                # Wiki Index & System Overview (this file)
+├── user-guide.md                            # End-User & Operations Guide (Onboarding & Daily Workflows)
 │
 ├── features/                                # Detailed Feature Specifications & Manuals
 │   ├── 01-sales-management.md               # Sales recording, tray calculations, NECC rates
@@ -53,11 +54,11 @@ In the commercial egg distribution industry in Tamil Nadu:
 
 | Role | Relevant Wiki Sections |
 |---|---|
-| **New Developers** | [Developer Onboarding](file:///d:/henaura/Henaura/docs/wiki/developer-onboarding.md) • [System Overview](file:///d:/henaura/Henaura/docs/architecture/system-overview.md) • [Database Schema](file:///d:/henaura/Henaura/docs/architecture/database-schema.md) |
-| **Backend Engineers** | [API Reference](file:///d:/henaura/Henaura/docs/architecture/api-reference.md) • [Balance & FIFO Engine](file:///d:/henaura/Henaura/docs/features/05-balance-and-fifo-overdue.md) • [Security & Audit](file:///d:/henaura/Henaura/docs/features/09-security-rbac-and-audit.md) |
-| **Frontend Engineers** | [Customer Management](file:///d:/henaura/Henaura/docs/features/03-customer-management.md) • [Sales Management](file:///d:/henaura/Henaura/docs/features/01-sales-management.md) • [Reports](file:///d:/henaura/Henaura/docs/features/08-reports-and-analytics.md) |
-| **System Administrators** | [Deployment & DevOps](file:///d:/henaura/Henaura/docs/wiki/deployment-and-devops.md) • [System Config](file:///d:/henaura/Henaura/docs/features/10-system-configuration-and-settings.md) • [Troubleshooting](file:///d:/henaura/Henaura/docs/wiki/troubleshooting-and-faq.md) |
-| **Business Operations** | [NECC Rates](file:///d:/henaura/Henaura/docs/features/04-necc-rates.md) • [Payment Collection](file:///d:/henaura/Henaura/docs/features/02-payment-collection.md) • [Notifications](file:///d:/henaura/Henaura/docs/features/06-notifications-and-alerts.md) |
+| **End-Users & Operations Staff** | [User Guide](user-guide.md) • [NECC Rates](features/04-necc-rates.md) • [Sales Entry](features/01-sales-management.md) • [Payment Collection](features/02-payment-collection.md) |
+| **New Developers** | [Developer Onboarding](wiki/developer-onboarding.md) • [System Overview](architecture/system-overview.md) • [Database Schema](architecture/database-schema.md) |
+| **Backend Engineers** | [API Reference](architecture/api-reference.md) • [Balance & FIFO Engine](features/05-balance-and-fifo-overdue.md) • [Security & Audit](features/09-security-rbac-and-audit.md) |
+| **Frontend Engineers** | [Customer Management](features/03-customer-management.md) • [Sales Management](features/01-sales-management.md) • [Reports](features/08-reports-and-analytics.md) |
+| **System Administrators** | [Deployment & DevOps](wiki/deployment-and-devops.md) • [System Config](features/10-system-configuration-and-settings.md) • [Troubleshooting](wiki/troubleshooting-and-faq.md) |
 
 ---
 
